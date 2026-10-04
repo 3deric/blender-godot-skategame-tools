@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+id = "godot_skate_tools"
+version = "1.0.0"
+name = "Godot Skate Tools"
+tagline = "Toolset for my Godot Skateboarding Game"
+maintainer = "Eric Schubert"
+type = "add-on"
+
+blender_version_min = "5.2.0"
+
+license = [
+    "SPDX:GPL-3.0-or-later",
+]
