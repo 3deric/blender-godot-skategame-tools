@@ -2,12 +2,13 @@ import bpy
 import bmesh
 
 def apply_modifiers(obj):
-    for modifier in obj.modifiers:
-        print(f'applied modifier {modifier.name}')
-        try:
-            bpy.ops.object.modifier_apply(modifier=modifier.name)
-        except:
-            break
+    with bpy.context.temp_override(object = obj):
+        for modifier in obj.modifiers:
+            print(f'applied modifier {modifier.name} on {obj.name}')
+            try:
+                bpy.ops.object.modifier_apply(modifier=modifier.name)
+            except:
+                break
 
 def get_objs_from_col(col):
     objs = []

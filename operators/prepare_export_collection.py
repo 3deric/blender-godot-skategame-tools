@@ -8,19 +8,21 @@ class OBJECT_OT_prepare_export_collection(bpy.types.Operator):
     bl_label = 'Prepare Collection for Export'
     bl_options = {'REGISTER', 'UNDO'}
     
-    COL_EXPORT = 'export'
-    COL_TEMP = 'temp'
-    GRP_RAILS = 'rails'
-    GRP_FLOOR = 'floor'
-    GRP_WALL = 'wall'
-    GRP_PIPE = 'pipe'
-    GRP_MESH = 'mesh'
+    COL_EXPORT     = 'export'
+    COL_TEMP       = 'temp'
+    GRP_RAILS      = 'rails'
+    GRP_RAILS_PIPE = 'rails_pipe'
+    GRP_FLOOR      = 'floor'
+    GRP_WALL       = 'wall'
+    GRP_PIPE       = 'pipe'
+    GRP_MESH       = 'mesh'
 
-    SFX_MESH = 'Mesh'
-    SFX_RAILS = 'Rail'
-    SFX_WALL = 'Col_Wall'
-    SFX_FLOOR = 'Col_Floor'
-    SFX_PIPE = 'Col_Pipe'
+    SFX_MESH       = 'Mesh'
+    SFX_RAILS      = 'Rail'
+    SFX_RAILS_PIPE = 'Rail_Pipe'
+    SFX_WALL       = 'Col_Wall'
+    SFX_FLOOR      = 'Col_Floor'
+    SFX_PIPE       = 'Col_Pipe'
 
     def execute(self, context):
         col = context.collection
@@ -51,11 +53,14 @@ class OBJECT_OT_prepare_export_collection(bpy.types.Operator):
             if col_temp:
                 col_temp.objects.link(temp_obj)
                 apply_modifiers(temp_obj)
+            else:
+                return
             # duplicate the object, move it to the temporary collection and apply all modifiers
             # check if there are rails, mesh, wall, floor or pipe attributes on the meshes
             # generate a new mesh for each rail, the mesh, wall, floor and pipe attributes
             print(f'exporting {obj.name}')
             get_obj_rails(temp_obj, self.GRP_RAILS, output_name= src_name, output_suffix = self.SFX_RAILS, col_export= col_export)
+            get_obj_rails(temp_obj, self.GRP_RAILS_PIPE, output_name= src_name, output_suffix = self.SFX_RAILS_PIPE, col_export= col_export)
             get_obj_mesh(temp_obj, self.GRP_MESH, output_name= src_name, output_suffix= self.SFX_MESH, col_export = col_export)
             get_obj_mesh(temp_obj, self.GRP_WALL, output_name= src_name, output_suffix= self.SFX_WALL, col_export = col_export)
             get_obj_mesh(temp_obj, self.GRP_FLOOR, output_name= src_name, output_suffix= self.SFX_FLOOR, col_export = col_export)
