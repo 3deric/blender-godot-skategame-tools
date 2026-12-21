@@ -35,8 +35,13 @@ class OBJECT_OT_prepare_export_collection(bpy.types.Operator):
             self.report({'WARNING'}, 'No active collection selected')
             return {'CANCELLED'}
         
-        if col.name == 'export':
+        if col.name == self.COL_EXPORT:
             self.report({'WARNING'}, 'Export collection selected')
+            return {'CANCELLED'}
+
+              
+        if col.name == self.COL_TEMP:
+            self.report({'WARNING'}, 'Temp collection selected')
             return {'CANCELLED'}
         
         objs = get_objs_from_col(col)

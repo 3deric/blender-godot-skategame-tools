@@ -116,3 +116,11 @@ def reset_collection(col_name):
     col = bpy.data.collections.new(col_name)
     bpy.context.scene.collection.children.link(col)
     return col
+
+def debug_obj(obj, attribute_name, src_name):
+    if obj.type != 'MESH':
+        raise ValueError('Object must be a mesh')
+    attr = obj.data.attributes.get(attribute_name)
+    if not attr:
+        return
+    print(f'{src_name} has attribute {attribute_name}')
