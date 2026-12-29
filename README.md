@@ -7,7 +7,7 @@ Will mainly be used to prepare the export of levels.
 ## Setup Export
 Iterates through all meshes of the active collection.
 Creates a new export collection or deletes and recreates it if it already exists.
-Requires the following vertex groups:
+Requires the following attributes per point:
 - mesh
 - pipe
 - wall
