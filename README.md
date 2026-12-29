@@ -12,7 +12,19 @@ Requires the following vertex groups:
 - pipe
 - wall
 - floor
-- rails
+- rail
+- rail_pipe
+
+It generates meshes with the following naming scheme
+
+```
+Halfpipe_mesh
+Halfpipe_floor_colonly
+Halfpipe_wall_colonly
+Halfpipe_rail_01
+Halfpipe_rail_02
+...
+```
 
 For each rail a seperate mesh is getting created for the export.
 

@@ -17,12 +17,12 @@ class OBJECT_OT_prepare_export_collection(bpy.types.Operator):
     GRP_PIPE       = 'pipe'
     GRP_MESH       = 'mesh'
 
-    SFX_MESH       = 'Mesh'
-    SFX_RAILS      = 'Rail'
-    SFX_RAILS_PIPE = 'Rail_Pipe'
-    SFX_WALL       = 'Col_Wall'
-    SFX_FLOOR      = 'Col_Floor'
-    SFX_PIPE       = 'Col_Pipe'
+    SFX_MESH       = 'mesh'
+    SFX_RAILS      = 'rail'
+    SFX_RAILS_PIPE = 'rail_pipe'
+    SFX_WALL       = 'wall_colonly'
+    SFX_FLOOR      = 'floor_colonly'
+    SFX_PIPE       = 'pipe_colonly'
 
     def execute(self, context):
         col = context.collection
